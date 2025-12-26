@@ -32,7 +32,6 @@ ALLOWED_HOSTS = []
 # APPLICATIONS
 # --------------------------------------------------
 INSTALLED_APPS = [
-    # Django core
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -40,12 +39,16 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    # Third-party
     "rest_framework",
+    "django_celery_results",
 
-    # Local apps
     "research",
+
+    "django_extensions",   # ← ADD THIS LINE
 ]
+
+
+
 
 # --------------------------------------------------
 # MIDDLEWARE
@@ -133,3 +136,14 @@ STATIC_URL = "static/"
 # DEFAULT PRIMARY KEY
 # --------------------------------------------------
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# --------------------------------------------------
+# Celery Configuration
+# --------------------------------------------------
+CELERY_BROKER_URL = "redis://localhost:6379/0"
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
+
+# Results backend (required for django-celery-results)
+CELERY_RESULT_BACKEND = "django-db"
+

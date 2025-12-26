@@ -24,8 +24,17 @@ class ResearchSession(models.Model):
     final_report = models.JSONField(null=True, blank=True)
     sources = models.JSONField(null=True, blank=True)
 
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES)
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="PENDING",
+    )
+
     trace_id = models.CharField(max_length=100, null=True, blank=True)
+
+    # ✅ lifecycle fields REQUIRED by Celery task
+    started_at = models.DateTimeField(null=True, blank=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -42,9 +51,6 @@ class ResearchSummary(models.Model):
     )
     summary = models.TextField()
 
-    def __str__(self):
-        return f"Summary for Research {self.research.id}"
-
 
 class ResearchReasoning(models.Model):
     research = models.OneToOneField(
@@ -53,9 +59,6 @@ class ResearchReasoning(models.Model):
         related_name="reasoning",
     )
     reasoning = models.JSONField()
-
-    def __str__(self):
-        return f"Reasoning for Research {self.research.id}"
 
 
 class UploadedDocument(models.Model):
@@ -69,9 +72,6 @@ class UploadedDocument(models.Model):
     summary = models.TextField()
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
-        return f"Document for Research {self.research.id}"
-
 
 class ResearchCost(models.Model):
     research = models.OneToOneField(
@@ -82,6 +82,3 @@ class ResearchCost(models.Model):
     input_tokens = models.IntegerField()
     output_tokens = models.IntegerField()
     total_cost_usd = models.FloatField()
-
-    def __str__(self):
-        return f"Cost for Research {self.research.id}"
