@@ -1,0 +1,11 @@
+django
+djangorestframework
+psycopg2-binary
+celery
+redis
+langchain
+langgraph
+langsmith
+pdfplumber
+python-dotenv
+tiktoken
